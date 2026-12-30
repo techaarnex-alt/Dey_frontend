@@ -1,0 +1,66 @@
+.bulk-formulas {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bulk-formulas-header,
+.bulk-formulas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.bulk-formulas-header {
+  justify-content: space-between;
+}
+
+.bulk-formulas .table-scroll {
+  max-height: 65vh;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.bulk-formulas .app-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.bulk-formulas .app-table td {
+  vertical-align: top;
+}
+
+.bulk-formulas code {
+  overflow-wrap: anywhere;
+}
+
+.bulk-formula-preview {
+  min-width: 180px;
+}
+
+.bulk-formula-preview label {
+  display: grid;
+  gap: 3px;
+  margin-block: 5px;
+}
+
+.bulk-formula-preview input {
+  width: 100%;
+}
+
+.bulk-formula-results {
+  border: 1px solid #d5e8f5;
+  border-radius: 8px;
+  background: #f5f8fb;
+  padding: 10px 14px;
+}
+
+.bulk-formula-results ul {
+  max-height: 12rem;
+  overflow: auto;
+  padding-inline-start: 20px;
+}

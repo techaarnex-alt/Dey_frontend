@@ -1,0 +1,60 @@
+/* A4 letterhead redrawn from the laboratory's printed stationery.
+   Header artwork ends at 37 mm. Footer artwork starts at 264 mm. */
+.dey-letterhead {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  color: #32140f;
+  font: 700 10.5px/1.3 Arial, Helvetica, sans-serif;
+}
+.dey-letterhead-bar { position: absolute; top: 0; left: 0; width: 100%; height: 4.5mm; }
+.dey-letterhead header > *,
+.dey-letterhead footer { position: absolute; margin: 0; }
+.dey-letterhead header::after {
+  content: "";
+  position: absolute;
+  top: 37mm;
+  left: 0;
+  right: 0;
+  border-top: 2px solid #32140f;
+}
+.dey-letterhead .dey-letterhead-logo { top: 7mm; left: 10.5mm; width: 20.5mm; height: 20.5mm; }
+.dey-letterhead-reg { top: 7mm; left: 34mm; }
+.dey-letterhead-phones { top: 7mm; right: 9mm; }
+.dey-letterhead .dey-letterhead-name {
+  top: 13.4mm;
+  left: 34mm;
+  right: 9mm;
+  color: #32140f;
+  font: 700 24px/1.15 Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.dey-letterhead address {
+  top: 28.6mm;
+  left: 12mm;
+  display: flex;
+  flex-direction: column;
+  max-width: 98mm;
+  font-style: normal;
+  font-size: 11px;
+}
+.dey-letterhead .dey-letterhead-microscope { top: 25.6mm; left: 114mm; width: 6.2mm; height: 10.85mm; }
+.dey-letterhead-contact {
+  top: 21.6mm;
+  right: 9mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.32;
+}
+.dey-letterhead footer {
+  top: 264mm;
+  left: 0;
+  right: 0;
+  border-top: 1.4px solid #32140f;
+  border-bottom: 1.4px solid #32140f;
+  text-align: center;
+}
+.dey-letterhead footer p { margin: 0; padding: 1.2mm 8mm; font: 700 8px/1.45 Arial, Helvetica, sans-serif; }
+.dey-letterhead footer b { display: block; padding: 1mm 4mm; border-top: 1.4px solid #32140f; font-size: 8px; }

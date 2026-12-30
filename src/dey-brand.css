@@ -1,0 +1,492 @@
+/* =====================================================================
+   Dr. Dey Pathology & X-Ray — brand layer
+   Loaded last (see main.jsx) so it wins over styles.css.
+   Letterhead geometry (A4, 210 x 297 mm):
+     header artwork  0   – 37 mm
+     footer artwork  264 – 281 mm
+   ===================================================================== */
+
+:root {
+  --dey-maroon: #2f1512;
+  --dey-blue: #0f75b8;
+  --dey-sky: #2b94d6;
+  --dey-ink: #111827;
+}
+
+/* ---------- App chrome: maroon-brown sidebar with letterhead-blue accents ---------- */
+aside.sidebar-aside,
+aside {
+  background: linear-gradient(180deg, #4a211c 0%, var(--dey-maroon) 55%, #1f0c0b 100%) !important;
+}
+.sidebar-aside .sidebar-nav-item.active {
+  background: var(--dey-blue) !important;
+  box-shadow: inset 3px 0 0 var(--dey-sky), 0 4px 12px rgba(0, 0, 0, .2) !important;
+}
+.sidebar-aside .sidebar-action-btn {
+  background: #1577ba !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(28, 134, 200, .3) !important;
+}
+.sidebar-aside .sidebar-action-btn:hover { background: #2b87c8 !important; }
+.dey-mark .logo-image {
+  background: #fff;
+  border-radius: 10px;
+  padding: 2px;
+}
+.dey-mark .logo-image img { object-fit: contain !important; }
+
+/* ===================================================================
+   REPORT
+   =================================================================== */
+.dey-report .report-paper .report-art {
+  inset: 0 !important;
+  border: 0 !important;
+}
+.dey-report .report-paper .report-art::before,
+.dey-report .report-paper .report-art::after { display: none !important; }
+
+.dey-report .report-paper .report-content,
+.dey-report .report-paper.continuation-page .report-content {
+  top: 40.5mm !important;
+  bottom: 35mm !important;
+  left: 12mm !important;
+  right: 12mm !important;
+  color: var(--dey-ink) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* ---- Patient block (two columns, ruled above and below) ---- */
+.dey-patient-block {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  column-gap: 8mm;
+  padding: 2mm 0 2.2mm;
+  margin: 0 0 3mm;
+  border-top: 1.4px solid #111;
+  border-bottom: 1.4px solid #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dey-ink);
+}
+.dey-patient-col { display: flex; flex-direction: column; gap: 1mm; }
+.dey-patient-block p { display: flex; margin: 0; line-height: 1.3; }
+.dey-patient-block p > b {
+  flex: 0 0 34mm;
+  font: 400 14px/1.3 "Times New Roman", Times, serif;
+  text-transform: uppercase;
+}
+.dey-patient-block p > span { flex: 1 1 auto; }
+.dey-patient-block strong { font-weight: 700; }
+.dey-report .dey-patient-block .report-patient-name {
+  font-family: "Times New Roman", Times, serif !important;
+  font-weight: 700 !important;
+}
+.dey-patient-block .report-barcode {
+  display: flex;
+  flex-direction: column;
+  width: 46mm;
+  margin: .6mm 0 0;
+}
+.dey-patient-block .report-barcode-bars { display: flex; height: 7mm; }
+.dey-patient-block .report-barcode-bars > span { flex-basis: 0; }
+.dey-patient-block .report-barcode-bars > span:nth-child(odd) { background: #000; }
+.dey-patient-block .report-barcode-value {
+  font: 8px/1.2 Arial, Helvetica, sans-serif;
+  text-align: center;
+  letter-spacing: .08em;
+}
+
+.dey-report .continuation-title {
+  display: block !important;
+  margin: 0 0 3mm !important;
+  padding: 0 0 1.5mm !important;
+  border-bottom: 1.4px solid #111 !important;
+  color: var(--dey-ink) !important;
+  font: 700 10px Arial, Helvetica, sans-serif !important;
+}
+.dey-report .continuation-title b,
+.dey-report .continuation-title span { font: 700 10px Arial, Helvetica, sans-serif !important; }
+
+.dey-report .report-department-heading {
+  margin: 3mm 0 1.2mm !important;
+  padding: 1.1mm 2.5mm !important;
+  border: 1px dashed #333 !important;
+  border-radius: 4px;
+  color: var(--dey-ink) !important;
+  font: 700 14px Arial, Helvetica, sans-serif !important;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  align-items: baseline !important;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---- Results table ---- */
+.dey-report:not(.without-letterhead) .report-table {
+  background: transparent;
+}
+
+.dey-report .dey-table {
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+.dey-report .dey-table > thead > tr > th:nth-child(1) { width: 40%; }
+.dey-report .dey-table.results-table > thead > tr > th:nth-child(1) { width: 41%; }
+.dey-report .dey-table.results-table > thead > tr > th:nth-child(2) { width: 17%; }
+.dey-report .dey-table.results-table > thead > tr > th:nth-child(3) { width: 12%; }
+.dey-report .dey-table.results-table > thead > tr > th:nth-child(4) { width: 30%; }
+.dey-report .dey-table.results-table > thead > tr > th:not(:first-child),
+.dey-report .dey-table.results-table > tbody > tr > td:not(:first-child) {
+  padding-inline: 1.5mm !important;
+  overflow-wrap: anywhere;
+}
+
+.dey-report .dey-table > thead > tr > th {
+  background: transparent !important;
+  color: var(--dey-ink) !important;
+  font: 700 11px Arial, Helvetica, sans-serif !important;
+  text-align: left !important;
+  text-transform: uppercase !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap;
+  padding: 1.3mm 2.5mm !important;
+  border: 0 !important;
+  border-top: 1px dashed #333 !important;
+  border-bottom: 1px dashed #333 !important;
+}
+.dey-report .dey-table > thead > tr > th:first-child {
+  border-left: 1px dashed #333 !important;
+  border-radius: 4px 0 0 4px;
+}
+.dey-report .dey-table > thead > tr > th:last-child {
+  border-right: 1px dashed #333 !important;
+  border-radius: 0 4px 4px 0;
+}
+.dey-report .dey-table > thead > tr > th:nth-child(2) { text-align: left !important; }
+
+.dey-report .dey-table > tbody > tr > td {
+  padding: 2px 2.5mm calc(2px + 1.5mm) !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--dey-ink) !important;
+  font: 400 13px/1.15 Arial, Helvetica, sans-serif !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+.dey-report .dey-table.results-table > tbody > tr:first-child > td { padding-top: 1.5mm !important; }
+.dey-report .dey-table.notes-only-table {
+  table-layout: auto;
+}
+.dey-report .dey-table > tbody > tr.report-interpretation > td.report-interpretation-cell {
+  padding: .8mm 1mm .4mm !important;
+}
+.dey-report .dey-table > tbody > tr.report-interpretation.report-interpretation-start > td.report-interpretation-cell {
+  padding-top: 1mm !important;
+  border-top: 1px solid #cbd5e1 !important;
+}
+.dey-report .dey-table .report-interpretation-block {
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--interpretation-size, 9px);
+  line-height: 1.28;
+  color: #111827;
+  text-align: left;
+}
+.dey-report .dey-table .report-interpretation-heading {
+  margin: 0 0 .25em;
+  font-size: 1em;
+  font-weight: 700;
+  color: #111827;
+}
+.dey-report .dey-table .report-interpretation-heading strong {
+  display: inline !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 700 !important;
+  color: inherit !important;
+}
+.dey-report .dey-table .report-interpretation-plain {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content {
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1em;
+  line-height: 1.28;
+  color: #111827;
+  text-align: left;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content :is(b, strong) {
+  display: inline !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 700 !important;
+  color: inherit;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content small {
+  display: inline !important;
+  font-size: 0.85em !important;
+  color: inherit;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content :is(p, h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 .25em;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content p:last-child {
+  margin-bottom: 0;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content :is(ul, ol) {
+  margin: .25em 0 .34em;
+  padding-left: 2.10em;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content hr {
+  border: 0;
+  border-top: 1px solid #cbd5e1;
+  margin: .34em 0;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content ul {
+  list-style: disc;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content ol {
+  list-style: decimal;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: .29em 0 .34em;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content table :is(th, td) {
+  padding: .28em .67em;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: #111827;
+  font-family: inherit;
+  font-size: 1em;
+  line-height: 1.24;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dey-report .dey-table .report-interpretation .interpretation-content table th {
+  background: #f8fafc;
+  font-weight: 700;
+}
+/* Reduced only to keep a whole interpretation on the page (see reportPagination.js). */
+.dey-report .dey-table .report-interpretation-block.is-fitted * {
+  font-size: inherit !important;
+  line-height: 1.14 !important;
+}
+.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content :is(p, h1, h2, h3, h4, h5, h6, ul, ol) { margin-block: 0 .15em; }
+.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content table { margin: .1em 0 .2em; }
+.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content table :is(th, td) { padding: .1em .6em; }
+.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content table p { margin: 0; }
+
+.dey-report .dey-table tr.dey-department-row td { padding: 4mm 0 1.5mm !important; }
+.dey-report .dey-table tr.dey-department-row td > div {
+  padding: 1.6mm 2.5mm;
+  border: 1px dashed #333;
+  border-radius: 4px;
+  text-align: center;
+  font: 700 10.5px Arial, Helvetica, sans-serif;
+  letter-spacing: .02em;
+}
+.dey-report .dey-table tr.dey-panel-row td {
+  padding-top: 1.2mm !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dey-report .dey-table .report-test-name {
+  display: block;
+  font-weight: 400 !important;
+  letter-spacing: .02em;
+}
+.dey-report .dey-table small.dey-method {
+  display: block;
+  margin-top: .5mm;
+  padding-left: 2mm;
+  color: #374151 !important;
+  font: 400 8px Arial, Helvetica, sans-serif !important;
+  letter-spacing: .01em;
+}
+
+.dey-report .dey-table .report-observed {
+  display: grid !important;
+  grid-template-columns: 13px minmax(0, 1fr);
+  column-gap: 5px;
+  align-items: baseline;
+  text-align: left !important;
+}
+.dey-report .dey-table .report-observed-flag { grid-column: 1; text-align: center; font-weight: 700; }
+.dey-report .dey-table .report-observed-value { grid-column: 2; }
+/* The column label lines up with the values, not with the H / L marks. */
+.dey-report .dey-table.results-table > thead > tr > th:nth-child(2) { padding-left: calc(1.5mm + 18px) !important; }
+.dey-report .dey-table .report-observed-value {
+  font: 400 13px/1.15 Arial, Helvetica, sans-serif !important;
+  color: var(--dey-ink) !important;
+}
+.dey-report .dey-table tr.out-of-range .report-observed-value,
+.dey-report .dey-table .report-observed.is-out-of-range .report-observed-value {
+  font-weight: 700 !important;
+}
+/* A high or low result makes its row bold, except the reference range. */
+.dey-report .dey-table > tbody > tr.out-of-range > td:not(:nth-child(4)),
+.dey-report .dey-table > tbody > tr.out-of-range .report-test-name { font-weight: 700 !important; }
+.dey-report .dey-table .dey-range { white-space: pre-line; }
+.dey-report .dey-table .report-narrative-row td {
+  padding-top: 0 !important;
+  font-size: 13px !important;
+}
+.dey-report .dey-table .report-row-remark {
+  font: 400 8.5px Arial, Helvetica, sans-serif !important;
+  color: #374151 !important;
+}
+
+.dey-specimen {
+  margin-top: 2.5mm;
+  font: 400 8.5px Arial, Helvetica, sans-serif;
+}
+.dey-specimen b { display: block; font-weight: 700; font-size: 9px; }
+.dey-specimen span { display: block; padding-left: 1mm; }
+
+.dey-report .report-department-heading {
+  margin: 0 0 2mm;
+  padding: 1.6mm 2.5mm;
+  border: 1px dashed #333;
+  border-radius: 4px;
+  color: var(--dey-ink);
+  font: 700 10.5px Arial, Helvetica, sans-serif;
+}
+
+/* ---- End of report ---- */
+.dey-report .report-paper .report-end {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: .8mm;
+  margin: 3mm 0 0 !important;
+  padding-top: 1.5mm !important;
+  border-top: 1.4px solid #111;
+  color: var(--dey-ink) !important;
+  font: 700 9px Arial, Helvetica, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.dey-report .report-end b { font-size: 9.5px; }
+
+/* ---- Signature: bottom-right, above the footer artwork ---- */
+.dey-report .report-paper .dey-signature {
+  position: absolute !important;
+  left: auto !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 62mm !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  gap: .3mm !important;
+  text-align: right !important;
+  border: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+.dey-report .report-paper .dey-signature .signature-image {
+  display: block !important;
+  width: 34mm !important;
+  height: 11mm !important;
+  flex: 0 0 11mm !important;
+  margin: 0 4mm 0 0 !important;
+  overflow: visible !important;
+}
+.dey-report .report-paper .dey-signature .doctor-signature-canvas,
+.dey-report.pdf-export .dey-signature img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: right bottom !important;
+}
+.dey-report .report-paper .dey-signature .signature-authority {
+  display: block;
+  width: 100%;
+  color: var(--dey-ink) !important;
+  font: 700 9.5px Arial, Helvetica, sans-serif !important;
+  letter-spacing: .02em;
+  text-align: right !important;
+  text-transform: uppercase;
+}
+.dey-report .report-paper .dey-signature .signature-doctor {
+  display: block;
+  width: 100%;
+  margin-top: .2mm;
+  padding-top: 0;
+  border-top: 0;
+  color: var(--dey-ink) !important;
+  font: 700 9.5px Arial, Helvetica, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-align: right !important;
+  text-transform: none !important;
+}
+.dey-report .report-paper .dey-signature .signature-role {
+  display: block;
+  width: 100%;
+  margin-top: .8mm;
+  padding-top: .8mm;
+  border-top: 1px dotted #333;
+  color: var(--dey-ink) !important;
+  font: 700 8.5px/1.25 Arial, Helvetica, sans-serif !important;
+  text-align: right !important;
+}
+.dey-report .report-paper .dey-signature .signature-credentials {
+  display: block;
+  color: var(--dey-ink) !important;
+  font: 700 8.5px/1.25 Arial, Helvetica, sans-serif !important;
+  white-space: normal !important;
+  text-align: right !important;
+  text-transform: none !important;
+}
+
+/* Faint, so printed results stay clear. */
+.dey-report .report-watermark { opacity: .05 !important; }
+
+/* ---- Page number sits below the footer artwork, bottom right ---- */
+.dey-report .report-paper .report-page-number {
+  left: auto !important;
+  right: 12mm !important;
+  bottom: 4.5mm !important;
+  transform: none !important;
+  color: var(--dey-maroon) !important;
+  font: 400 9px Arial, Helvetica, sans-serif !important;
+}
+
+/* ---- Without letterhead (pre-printed Dr. Dey stationery) ---- */
+.dey-report.without-letterhead .report-art,
+.dey-report.without-letterhead .report-watermark { display: none !important; }
+.dey-report.without-letterhead .report-paper .report-content,
+.dey-report.without-letterhead .report-paper.continuation-page .report-content {
+  top: 40.5mm !important;
+  bottom: 35mm !important;
+  left: 12mm !important;
+  right: 12mm !important;
+}
+.dey-report.without-letterhead .dey-signature { bottom: 0 !important; width: 62mm !important; }
+.dey-report.without-letterhead .report-page-number { color: #111 !important; }
+/* Authorization remains visible in both letterhead modes. */
+.dey-report.without-letterhead .dey-signature { visibility: visible !important; }
+
+/* Brand mark accents */
+.dey-mark em { color: #9bd3f5 !important; }
+.login-contact-card { border-left-color: var(--dey-sky) !important; }
+.login .chip-bullet { color: var(--dey-sky) !important; }
