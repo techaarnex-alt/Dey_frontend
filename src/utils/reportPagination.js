@@ -108,7 +108,7 @@ export function paginateReport(stack, originals) {
         startPage();
       }
       const template = templates[index];
-      const lastSection = index === originals.length - 1;
+      const endsTest = source.sectionIndex !== originals[index + 1]?.sectionIndex;
       const heading = template.querySelector('.report-department-heading');
       // Notes of a Widal test come directly under its own titled table.
       const underWidal = () => page.blocks.at(-1)?.widalResult && page.blocks.at(-1).sectionIndex === source.sectionIndex;
@@ -118,8 +118,8 @@ export function paginateReport(stack, originals) {
         for (;;) {
           const placed = parts.map(part => part.cloneNode(true));
           signature.before(...placed);
-          if (lastSection) signature.before(marker);
-          const end = lastSection ? marker : placed.at(-1);
+          if (endsTest) signature.before(marker);
+          const end = endsTest ? marker : placed.at(-1);
           if (end.getBoundingClientRect().bottom <= limit()) break;
           if (!page.blocks.length) return null;
           nextPage();
@@ -163,7 +163,7 @@ export function paginateReport(stack, originals) {
         const narrative = node.nextElementSibling?.classList.contains('report-narrative-row') && node.nextElementSibling;
         const note = isInterpretation(entry.row);
         const rich = note && entry.row.contentFormat === 'html';
-        const last = lastSection && i === source.rows.length-1;
+        const last = endsTest && i === source.rows.length-1;
         let take, part = 0;
         for (;;) {
           const continuation = part > 0;

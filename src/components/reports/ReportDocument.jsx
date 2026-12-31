@@ -162,10 +162,10 @@ export default function ReportDocument({
       className={`report-stack dey-report ${!measured ? "report-measurement" : ""} ${withoutLetterhead ? "without-letterhead" : ""} ${pdfExport ? "pdf-export" : ""}`}
     >
       {pages.map((page, index) => {
-        const last = index === pages.length - 1;
         // Patient details are printed where a test starts, one identity line where it continues.
         const sectionOf = (item) => (item?.blocks?.[0] || item)?.sectionIndex;
         const isFirstPage = index === 0 || sectionOf(page) !== sectionOf(pages[index - 1]);
+        const endsTest = sectionOf(page) !== sectionOf(pages[index + 1]);
         return (
           <article
             key={index}
@@ -495,7 +495,7 @@ export default function ReportDocument({
                   </React.Fragment>
                 );
               })}
-              {last && (
+              {endsTest && (
                 <div className="report-end">
                   <b>**End Of Report**</b>
                 </div>
