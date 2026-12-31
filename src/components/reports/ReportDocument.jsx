@@ -286,7 +286,7 @@ export default function ReportDocument({
                     <tbody>
                       {chunk.rows.map(
                         (
-                          { row: test, key, continuation, fragment, noteSize },
+                          { row: test, key, continuation, fragment },
                           rowIndex,
                         ) => {
                           const headings = headingsAt(chunk.rows, rowIndex).filter((heading) =>
@@ -352,10 +352,7 @@ export default function ReportDocument({
                                     colSpan={notesOnly ? 1 : 4}
                                     className="report-interpretation-cell"
                                   >
-                                    <div
-                                      className={`report-interpretation-block${noteSize ? " is-fitted" : ""}`}
-                                      style={noteSize ? { "--interpretation-size": `${noteSize}px` } : undefined}
-                                    >
+                                    <div className={`report-interpretation-block${startsWithMatchingHeading ? " has-embedded-heading" : ""}`}>
                                       {showHeading && (
                                         <div className="report-interpretation-heading">
                                           <strong>

@@ -313,16 +313,19 @@
 }
 
 .widal-report {
-  color: #000;
-  font: 400 10px/1.3 Arial, sans-serif;
+  color: var(--dey-ink);
+  font: 400 11px/1.3 Arial, sans-serif;
   break-inside: avoid;
 }
 .widal-report-department {
+  box-sizing: border-box;
   width: 64%;
-  margin: 4mm auto 0;
+  margin: 0 auto;
   padding: 3px 6px;
-  border: 1px solid #000;
+  border: 1px solid var(--dey-blue);
   border-radius: 3px;
+  background: rgba(15, 117, 184, .08);
+  color: var(--dey-maroon);
   text-align: center;
   text-transform: uppercase;
   letter-spacing: .1em;
@@ -333,12 +336,13 @@
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  color: #000;
+  color: inherit;
   font: inherit;
 }
 .widal-report-table caption {
-  padding: 6px 0;
-  font-size: 14px;
+  padding: 4px 0 5px;
+  color: var(--dey-maroon);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .08em;
   text-align: center;
@@ -346,20 +350,23 @@
 .widal-report-table .widal-description-column { width: 34%; }
 .widal-report-table th, .widal-report-table td {
   padding: 4px;
-  border: 1px solid #000;
+  border: 1px solid rgba(15, 117, 184, .22);
   text-align: center;
   vertical-align: middle;
   background: transparent;
 }
+.widal-report-table thead th {
+  background: rgba(15, 117, 184, .1);
+  color: var(--dey-maroon);
+}
 .widal-report-table tbody th { text-align: left; }
-.widal-report-table td { font: 700 10px/20px Arial, sans-serif; }
+.widal-report-table td { font: 700 16px/20px Arial, sans-serif; }
 .widal-report .widal-final-result-row {
   margin-top: 9px;
   text-align: right;
-  color: #000;
-  font-weight: 400;
+  color: var(--dey-maroon);
+  font-weight: 700;
 }
-.widal-final-result-row strong { font-weight: 700; }
 
 .report-observed {
   text-align: center;

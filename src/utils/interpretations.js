@@ -14,7 +14,11 @@ export function visibleInterpretation(row) {
 }
 
 export function interpretationFields(row) {
-  return isInterpretation(row) ? { contentFormat:row.contentFormat ?? 'plain', showTextRemark: row.showTextRemark === true, reviewed: row.reviewed === true } : {};
+  return isInterpretation(row) ? {
+    contentFormat: row.contentFormat ?? 'plain',
+    showTextRemark: row.showTextRemark === true,
+    reviewed: row.reviewed ?? (row.needsReview === true && Boolean(interpretationText(row))),
+  } : {};
 }
 
 // Keep the order of ordinary results and append each booking's notes at its last row.

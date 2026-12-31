@@ -32,7 +32,7 @@ export default function WidalReportSection({ department, result }) {
         </tbody>
       </table>
       <div className="widal-final-result-row">
-        RESULT: {interpretation === 'POSITIVE' ? <strong>{interpretation}</strong> : interpretation}
+        RESULT: {interpretation}
       </div>
     </section>
   );

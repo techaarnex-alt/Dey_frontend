@@ -11,6 +11,7 @@ import {
   widalResultFromRows,
 } from '../src/utils/widalResult.js';
 import { planReportPages } from '../src/utils/reportPagination.js';
+import backendWidal from '../../backend/src/utils/widalResult.js';
 
 const completeResult = () => {
   const result = emptyWidalResult();
@@ -92,6 +93,45 @@ test('a saved Widal payload produces one dedicated report section', () => {
   const [page] = planReportPages(report);
   assert.deepEqual(page.widalResult, completeResult());
   assert.equal(page.rows.length, 0);
+});
+
+test('a six-parameter Widal booking uses its four antigen rows and retains other observations', () => {
+  const value = serializeWidalResult(completeResult());
+  const antigenRows = WIDAL_ANTIGENS.map(({ key, label }) => ({
+    reportItemId: key, parameterDefId: key, bookedServiceId: 'widal', name: label, value,
+  }));
+  const extraRows = [
+    { reportItemId: 'method', bookedServiceId: 'widal', name: 'Method', value: 'Agglutination' },
+    { reportItemId: 'comment', bookedServiceId: 'widal', name: 'Comment', value: 'Recorded' },
+  ];
+  const report = {
+    bookedServices: [{ serviceId: 'widal', bookableTestId: 'catalogue-id', name: 'Widal' }],
+    tests: [...antigenRows, ...extraRows],
+  };
+  for (const group of [widalGroups(report)[0], backendWidal.widalGroups(report)[0]]) {
+    assert.equal(group.canPersist, true);
+    assert.deepEqual(group.rows, antigenRows);
+  }
+  const [matrix, supplementary] = planReportPages(report);
+  assert.deepEqual(matrix.widalResult, completeResult());
+  assert.deepEqual(supplementary.rows.map(({ row }) => row.reportItemId), ['method', 'comment']);
+});
+
+test('the Widal catalogue draft maps the displayed names and replaces blank legacy controls', () => {
+  const names = ['Titre', 'O (S. typhi – Somatic)', 'H (S. typhi – Flagellar)',
+    'AH (S. paratyphi A)', 'BH (S. paratyphi B)', 'Widal Result'];
+  const report = {
+    bookedServices: [{ serviceId: 'widal', name: 'Widal' }],
+    tests: names.map((name, index) => ({
+      name, reportItemId: String(index), parameterDefId: String(index), bookedServiceId: 'widal',
+      ...(index === 5 ? { resultConfig: { control: 'select' } } : {}),
+    })),
+  };
+  for (const { rows, replacedRows, canPersist } of [widalGroups(report)[0], backendWidal.widalGroups(report)[0]]) {
+    assert.equal(canPersist, true);
+    assert.deepEqual(rows.map(row => row.name), names.slice(1, 5));
+    assert.deepEqual(replacedRows.map(row => row.name), [names[0], names[5]]);
+  }
 });
 
 test('conflicting redundant Widal payloads are detected instead of silently choosing one', () => {

@@ -41,11 +41,15 @@ export function groupReportRows(report, testGroups) {
     const widal = widalGroup && widalResultFromRows(widalGroup.rows);
     if (widal?.hasSerializedResult && !widal.conflict) {
       section.widalResult = widal.result;
-      section.rows = section.rows.filter(({ row }) => isInterpretation(row));
-    } else if (usesResultBasedVisibility(report)) {
+      const matrixRows = new Set([...widalGroup.rows, ...widalGroup.replacedRows]);
+      section.rows = section.rows.filter(({ row }) => !matrixRows.has(row));
+    }
+    if (usesResultBasedVisibility(report)) {
       section.rows = section.rows.filter(({ row }) => hasReportableResult(row));
     }
-    if (!section.widalResult) section.rows = annotateReportRows(section, testGroups);
+    if (!section.widalResult || section.rows.some(({ row }) => !isInterpretation(row))) {
+      section.rows = annotateReportRows(section, testGroups);
+    }
   }
   return [...sections, unresolved].filter((section) => section.widalResult || section.rows.length);
 }
@@ -62,25 +66,6 @@ export function planReportPages(report, testGroups) {
   return sections.length ? sections : [{sectionIndex:0,department:'',title:'Investigation',rows:[]}];
 }
 
-
-// An interpretation is printed at 9px. When it would run on to another page, only its
-// spacing and text are reduced, down to this size, so that it stays in one piece.
-export const NOTE_SIZE = 9;
-export const MIN_NOTE_SIZE = 6;
-
-// Returns the largest reduced size at which the whole interpretation fits. When none
-// does, returns the smallest height it can take.
-function fitNote(block, fits) {
-  block.classList.add('is-fitted');
-  for (let size = NOTE_SIZE; size >= MIN_NOTE_SIZE; size -= 0.25) {
-    block.style.setProperty('--interpretation-size', size + 'px');
-    if (fits(true)) return {size};
-  }
-  const height = block.getBoundingClientRect().height;
-  block.classList.remove('is-fitted');
-  block.style.removeProperty('--interpretation-size');
-  return {height};
-}
 
 // Every booked test starts on a new page: its results, then its interpretation. A page
 // takes as many rows as really fit on it.
@@ -200,6 +185,7 @@ export function paginateReport(stack, originals) {
           }
           if (continuation && note) {
             const noteBlock = row.querySelector('.report-interpretation-block');
+            noteBlock.classList.remove('has-embedded-heading');
             noteBlock.querySelector('.report-interpretation-heading')?.remove();
             if (entry.row.name?.trim()) {
               const name = document.createElement('div');
@@ -219,11 +205,7 @@ export function paginateReport(stack, originals) {
             break;
           }
           if (note && !take) {
-            const {size: noteSize, height} = fitNote(row.querySelector('.report-interpretation-block'), fits);
-            if (noteSize) {
-              block.rows.push({...entry, noteSize});
-              break;
-            }
+            const height = row.querySelector('.report-interpretation-block').getBoundingClientRect().height;
             // Too long for the space left: start it whole on a new page. One that is longer
             // than a full page (less about 80px of headings) is divided from here instead.
             const fullPage = limit() - content.getBoundingClientRect().top - 80 * scale;

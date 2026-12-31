@@ -39,9 +39,11 @@ export default function WidalResultEntry({ group, result, onChange }) {
     <label className="widal-final-result">RESULT
       <select aria-label="Widal final result" value={result.interpretation} onChange={(event) => setInterpretation(event.target.value)}>
         <option value="">Select</option>
-        <option value="Positive">Positive</option>
         <option value="Negative">Negative</option>
-        <option value="Inconclusive">Inconclusive</option>
+        <option value="Positive">Positive</option>
+        {result.interpretation === 'Inconclusive' && (
+          <option value="Inconclusive" disabled>Inconclusive</option>
+        )}
       </select>
     </label>
     {!isCompleteWidalResult(result) && <p className="widal-entry-note">All 24 dilutions and the final result are required before finalisation. Drafts may remain incomplete.</p>}

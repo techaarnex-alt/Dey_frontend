@@ -10,9 +10,11 @@ const note = (id, service, value, order = 1) => ({
   showTextRemark:true, bookedServiceId:service, interpretationOrder:order
 });
 
-test('review requires explicit confirmation, never initialization or visibility changes',()=>{
+test('pending review defaults to checked in the form and preserves explicit opt-outs',()=>{
   const row={...note('n','s','<p>Template</p>'),contentFormat:'html',needsReview:true};
-  assert.equal(interpretationFields(row).reviewed,false);
+  assert.equal(interpretationFields(row).reviewed,true);
+  assert.equal(interpretationFields({...row,reviewed:false}).reviewed,false);
+  assert.equal(interpretationFields({...row,value:'<p></p>'}).reviewed,false);
   assert.equal(visibleInterpretation(row),false);
   assert.equal(visibleInterpretation({...row,showTextRemark:false}),false);
   assert.equal(visibleInterpretation({...row,reviewed:true}),true);

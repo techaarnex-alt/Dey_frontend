@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { LuBookOpen, LuSave } from "react-icons/lu";
 import InterpretationEditor from "./InterpretationEditor";
 import { api } from "../../api";
-import { interpretationText } from "../../utils/interpretations";
+import { interpretationFields, interpretationText } from "../../utils/interpretations";
 
 export default function PatientInterpretation({
   row,
@@ -86,7 +86,7 @@ export default function PatientInterpretation({
         disabled={disabled || busy}
         onChange={(value, contentFormat) => {
           setMessage("");
-          update({ value, contentFormat, reviewed: false, needsReview: true });
+          update({ value, contentFormat, needsReview: true });
         }}
       />
       <label>
@@ -103,7 +103,7 @@ export default function PatientInterpretation({
           <input
             type="checkbox"
             disabled={disabled || busy}
-            checked={row.reviewed === true}
+            checked={interpretationFields(row).reviewed}
             onChange={(e) => update({ reviewed: e.target.checked })}
           />{" "}
           I reviewed this template for this patient

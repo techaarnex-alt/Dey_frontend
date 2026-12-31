@@ -167,7 +167,6 @@ export default function ResultForm({
       const key = t.reportItemId || t.name;
       initial[key] = {
         ...interpretationFields(t),
-        // Preserve only an explicit patient review; initialization is not review.
         reviewed: t.reviewed,
         value: t.value ?? "",
         optionIds:
@@ -259,9 +258,15 @@ export default function ResultForm({
       ),
     [editableWidalGroups],
   );
+  const replacedWidalRowIds = new Set(
+    editableWidalGroups.flatMap(({ replacedRows }) =>
+      replacedRows.map((row) => String(row.reportItemId || row.name)),
+    ),
+  );
   const standardRows = withInterpretations(orderedRows).filter(
     (row) =>
       !["heading", "group", "section"].includes(row.inputType) &&
+      !replacedWidalRowIds.has(String(row.reportItemId || row.name)) &&
       !widalRowIds.has(String(row.reportItemId || row.name)),
   );
   const widalEntries = editableWidalGroups.map((group) => {
@@ -387,7 +392,7 @@ export default function ResultForm({
 
   const notesOnly = standardRows.every(isInterpretation);
   const observations = () =>
-    orderedRows.map((test) => {
+    orderedRows.filter((test) => !replacedWidalRowIds.has(String(test.reportItemId || test.name))).map((test) => {
       const key = test.reportItemId || test.name;
       const vals = valuesMap[key] || {};
       return {
@@ -483,7 +488,7 @@ export default function ResultForm({
         if (
           row.showTextRemark &&
           row.needsReview &&
-          !row.reviewed &&
+          !interpretationFields(row).reviewed &&
           interpretationText(row)
         )
           return setDraftError(
@@ -514,7 +519,7 @@ export default function ResultForm({
     if (
       missing.length ===
       tests.filter(
-        (row) => !isInterpretation(row) || visibleInterpretation(row),
+        (row) => !isInterpretation(row) || visibleInterpretation({ ...row, ...interpretationFields(row) }),
       ).length
     )
       return setDraftError(

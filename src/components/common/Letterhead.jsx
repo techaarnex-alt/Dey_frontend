@@ -21,17 +21,23 @@ export default function Letterhead({ labProfile = {} }) {
   return (
     <div className="dey-letterhead">
       <svg className="dey-letterhead-bar" aria-hidden="true"><rect width="100%" height="100%" fill="#0f75b8" /></svg>
-      <header>
+      <header className="dey-letterhead-header">
         <img className="dey-letterhead-logo" src={asset('dey-logo.png')} alt="" />
-        {certificate && <span className="dey-letterhead-reg">Reg. No. : {certificate}</span>}
-        <span className="dey-letterhead-phones">Mob. : {phones.join(', ')}</span>
-        <strong className="dey-letterhead-name">{String(lab.name).toUpperCase()}</strong>
-        <address>{addressLines(lab.address).map((line) => <span key={line}>{line}</span>)}</address>
-        <img className="dey-letterhead-microscope" src={asset('dey-microscope.png')} alt="" />
+        <div className="dey-letterhead-details">
+          {certificate && <span>Reg. No. : {certificate}</span>}
+          <strong className="dey-letterhead-name">{String(lab.name).toUpperCase()}</strong>
+          <div className="dey-letterhead-address-row">
+            <address>{addressLines(lab.address).map((line) => <span key={line}>{line}</span>)}</address>
+            <img className="dey-letterhead-microscope" src={asset('dey-microscope.png')} alt="" />
+          </div>
+        </div>
         <div className="dey-letterhead-contact">
+          <span>Mob. : {phones.join(', ')}</span>
           <span>E-mail : {lab.email || DEFAULT_LAB_PROFILE.email}</span>
-          <span>Timing :</span>
-          {DEFAULT_LAB_PROFILE.timings.map((line) => <span key={line}>{line}</span>)}
+          <div className="dey-letterhead-timings">
+            <span>Timing :</span>
+            {DEFAULT_LAB_PROFILE.timings.map((line) => <span key={line}>{line}</span>)}
+          </div>
         </div>
       </header>
       <footer>

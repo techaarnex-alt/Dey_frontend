@@ -1,10 +1,10 @@
 const WIDAL_TEST_CODE = 'ARL-305';
 const WIDAL_DILUTIONS = ['1/20', '1/40', '1/80', '1/160', '1/320', '1/640'];
 const WIDAL_ANTIGENS = [
-  { key: 'typhiO', label: 'S. typhi O', aliases: ['s typhi o', 'widal s typhi o to'] },
-  { key: 'typhiH', label: 'S. typhi H', aliases: ['s typhi h', 'widal s typhi h th'] },
-  { key: 'paratyphiAH', label: 'S. paratyphi AH', aliases: ['s paratyphi ah', 'widal s typhi a h ah'] },
-  { key: 'paratyphiBH', label: 'S. paratyphi BH', aliases: ['s paratyphi bh', 'widal s typhi b h bh'] },
+  { key: 'typhiO', label: 'S. typhi O', aliases: ['s typhi o', 'widal s typhi o to', 'o s typhi somatic'] },
+  { key: 'typhiH', label: 'S. typhi H', aliases: ['s typhi h', 'widal s typhi h th', 'h s typhi flagellar'] },
+  { key: 'paratyphiAH', label: 'S. paratyphi AH', aliases: ['s paratyphi ah', 'widal s typhi a h ah', 'ah s paratyphi a'] },
+  { key: 'paratyphiBH', label: 'S. paratyphi BH', aliases: ['s paratyphi bh', 'widal s typhi b h bh', 'bh s paratyphi b'] },
 ];
 
 const SERIALIZATION_PREFIX = 'DEY-WIDAL-V1:';
@@ -97,27 +97,37 @@ function isExcludedMethod(service, rows) {
 }
 
 function widalGroupForRows(service, rows, key = '') {
-  const antigenRows = Object.fromEntries(rows.map((row) => {
+  const observations = rows.filter(row => !['heading', 'group', 'section'].includes(row.inputType));
+  const antigenEntries = observations.map((row) => {
     const antigen = antigenForRow(row);
     return antigen ? [antigen.key, row] : null;
-  }).filter(Boolean));
-  const parameterIds = rows.map((row) => id(row.parameterDefId)).filter(Boolean);
-  const hasVerifiedParameterMapping = rows.length === WIDAL_ANTIGENS.length &&
+  }).filter(Boolean);
+  const antigenRows = Object.fromEntries(antigenEntries);
+  const parameterIds = antigenEntries.map(([, row]) => id(row.parameterDefId)).filter(Boolean);
+  const isWidal = isWidalBookedService(service);
+  const hasVerifiedParameterMapping = (isWidal || observations.length === WIDAL_ANTIGENS.length) &&
+    antigenEntries.length === WIDAL_ANTIGENS.length &&
     Object.keys(antigenRows).length === WIDAL_ANTIGENS.length &&
     parameterIds.length === WIDAL_ANTIGENS.length && new Set(parameterIds).size === WIDAL_ANTIGENS.length;
-  const legacySingleResult = isWidalBookedService(service) && rows.length === 1;
+  const legacySingleResult = isWidal && observations.length === 1;
   // Keep existing free-text observations editable in their original control.
   if (normalise(service?.name) === 'widal test' && !hasVerifiedParameterMapping &&
       rows.some(row => String(row.value ?? '').trim() && !deserializeWidalResult(row.value))) return null;
 
   if (isExcludedMethod(service, rows) || (!hasVerifiedParameterMapping && !legacySingleResult)) return null;
+  const matrixRows = hasVerifiedParameterMapping ? antigenEntries.map(([, row]) => row) : observations;
+  const replacedRows = isWidal && hasVerifiedParameterMapping ? observations.filter(row =>
+    ['titre', 'widal result'].includes(normalise(row.name ?? row.testNameSnapshot)) &&
+    !String(row.value ?? '').trim() && !String(row.remark ?? '').trim() && !row.formulaSnapshot
+  ) : [];
   return {
     key: key || id(service?.serviceId) || id(service?.bookableTestId) || service?.name,
     service,
-    rows,
+    rows: matrixRows,
+    replacedRows,
     antigenRows,
     hasVerifiedParameterMapping,
-    canPersist: rows.every((row) => !isUnsafeResultControl(row)),
+    canPersist: matrixRows.every((row) => !isUnsafeResultControl(row)),
   };
 }
 

@@ -2,7 +2,6 @@
    Dr. Dey Pathology & X-Ray — brand layer
    Loaded last (see main.jsx) so it wins over styles.css.
    Letterhead geometry (A4, 210 x 297 mm):
-     header artwork  0   – 37 mm
      footer artwork  264 – 281 mm
    ===================================================================== */
 
@@ -47,7 +46,7 @@ aside {
 
 .dey-report .report-paper .report-content,
 .dey-report .report-paper.continuation-page .report-content {
-  top: 40.5mm !important;
+  top: 37mm !important;
   bottom: 35mm !important;
   left: 12mm !important;
   right: 12mm !important;
@@ -178,6 +177,10 @@ aside {
   vertical-align: top !important;
 }
 .dey-report .dey-table.results-table > tbody > tr:first-child > td { padding-top: 1.5mm !important; }
+.dey-report .dey-table.results-table > thead > tr > th:nth-child(4),
+.dey-report .dey-table.results-table > tbody > tr > td:nth-child(4) {
+  text-align: center !important;
+}
 .dey-report .dey-table.notes-only-table {
   table-layout: auto;
 }
@@ -191,10 +194,15 @@ aside {
 .dey-report .dey-table .report-interpretation-block {
   width: 100%;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: var(--interpretation-size, 9px);
+  font-size: 12px;
+  font-weight: 400;
   line-height: 1.28;
   color: #111827;
   text-align: left;
+}
+.dey-report .dey-table .report-interpretation-block * {
+  font-family: inherit !important;
+  font-size: inherit !important;
 }
 .dey-report .dey-table .report-interpretation-heading {
   margin: 0 0 .25em;
@@ -231,11 +239,15 @@ aside {
 }
 .dey-report .dey-table .report-interpretation .interpretation-content small {
   display: inline !important;
-  font-size: 0.85em !important;
+  font-size: inherit !important;
   color: inherit;
 }
 .dey-report .dey-table .report-interpretation .interpretation-content :is(p, h1, h2, h3, h4, h5, h6) {
   margin: 0 0 .25em;
+  font-size: inherit;
+}
+.dey-report .dey-table .report-interpretation-block.has-embedded-heading .interpretation-content > :first-child {
+  font-weight: 700;
 }
 .dey-report .dey-table .report-interpretation .interpretation-content p:last-child {
   margin-bottom: 0;
@@ -280,15 +292,6 @@ aside {
   background: #f8fafc;
   font-weight: 700;
 }
-/* Reduced only to keep a whole interpretation on the page (see reportPagination.js). */
-.dey-report .dey-table .report-interpretation-block.is-fitted * {
-  font-size: inherit !important;
-  line-height: 1.14 !important;
-}
-.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content :is(p, h1, h2, h3, h4, h5, h6, ul, ol) { margin-block: 0 .15em; }
-.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content table { margin: .1em 0 .2em; }
-.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content table :is(th, td) { padding: .1em .6em; }
-.dey-report .dey-table .report-interpretation-block.is-fitted .interpretation-content table p { margin: 0; }
 
 .dey-report .dey-table tr.dey-department-row td { padding: 4mm 0 1.5mm !important; }
 .dey-report .dey-table tr.dey-department-row td > div {
@@ -340,8 +343,8 @@ aside {
 .dey-report .dey-table .report-observed.is-out-of-range .report-observed-value {
   font-weight: 700 !important;
 }
-/* A high or low result makes its row bold, except the reference range. */
-.dey-report .dey-table > tbody > tr.out-of-range > td:not(:nth-child(4)),
+/* Emphasize the test name and result for high or low values. */
+.dey-report .dey-table > tbody > tr.out-of-range > td:nth-child(-n+2),
 .dey-report .dey-table > tbody > tr.out-of-range .report-test-name { font-weight: 700 !important; }
 .dey-report .dey-table .dey-range { white-space: pre-line; }
 .dey-report .dey-table .report-narrative-row td {
