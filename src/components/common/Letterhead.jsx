@@ -26,10 +26,7 @@ export default function Letterhead({ labProfile = {} }) {
         <div className="dey-letterhead-details">
           {certificate && <span>Reg. No. : {certificate}</span>}
           <strong className="dey-letterhead-name">{String(lab.name).toUpperCase()}</strong>
-          <div className="dey-letterhead-address-row">
-            <address>{addressLines(lab.address).map((line) => <span key={line}>{line}</span>)}</address>
-            <img className="dey-letterhead-microscope" src={asset('dey-microscope.png')} alt="" />
-          </div>
+          <address>{addressLines(lab.address).map((line) => <span key={line}>{line}</span>)}</address>
         </div>
         <div className="dey-letterhead-contact">
           <span>Mob. : {phones.join(', ')}</span>
