@@ -56,3 +56,27 @@ export async function createReportPdf(stack) {
   }
   return pdf.output('blob');
 }
+
+// Browsers allow navigator.share() only for a few seconds after the click, so a report
+// that takes longer to render is refused. The finished PDF is then downloaded instead.
+export async function shareOrDownloadPdf(pdf, fileName, title) {
+  const file = new File([pdf], fileName, { type: 'application/pdf' });
+  if (navigator.share && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title });
+      return 'shared';
+    } catch (error) {
+      if (error?.name === 'AbortError') return 'cancelled';
+      console.warn('PDF share was refused, downloading instead:', error);
+    }
+  }
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return 'downloaded';
+}

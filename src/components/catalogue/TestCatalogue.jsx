@@ -16,6 +16,7 @@ import TestView from "./TestView";
 import TestEdit from "./TestEdit";
 import Breadcrumbs from "./Breadcrumbs";
 import ReorderModal from "./ReorderModal";
+import CataloguePrintSheet from "./CataloguePrintSheet";
 import "./TestCatalogue.css";
 
 // URL Parser for nested catalogue routing
@@ -54,7 +55,9 @@ const parseCataloguePath = () => {
 export default function TestCatalogue() {
   const formulaId = new URLSearchParams(window.location.search).get("formula");
   const [showFormulas, setShowFormulas] = useState(Boolean(formulaId));
-  const { printCatalogue, currentUser } = useApp();
+  const { currentUser, labProfile } = useApp();
+  const [printSheet, setPrintSheet] = useState(null);
+  const [preparingPrint, setPreparingPrint] = useState(false);
   const [showDefaults, setShowDefaults] = useState(false);
 
   // Route state
@@ -221,6 +224,41 @@ export default function TestCatalogue() {
     }
   };
 
+  // Print every test of the open category with the current search and filters,
+  // not only the rows of the page on screen.
+  const handlePrintRates = async () => {
+    setPreparingPrint(true);
+    try {
+      const params = { page: 1, limit: 0 };
+      const search = route.mode === "list" ? searchQuery.trim() : "";
+      const type = route.mode === "list" ? testTypeFilter : "all";
+      const sample = route.mode === "list" ? sampleFilter : "all";
+      if (search) params.search = search;
+      if (type !== "all") params.testType = type;
+      if (sample !== "all") params.sampleType = sample;
+      const category = route.category || "All";
+      const res = await api.getCatalogueTests(category, params);
+      const rows = Array.isArray(res) ? res : res?.tests || [];
+      if (!rows.length) {
+        alert("There are no tests to print.");
+        return;
+      }
+      setPrintSheet({
+        tests: rows,
+        category,
+        filterText: [
+          search && `Search: ${search}`,
+          type !== "all" && type.replace("_", " "),
+          sample !== "all" && sample,
+        ].filter(Boolean).join(", "),
+      });
+    } catch (err) {
+      alert(err.message || "Unable to load tests for printing");
+    } finally {
+      setPreparingPrint(false);
+    }
+  };
+
   // Build Breadcrumbs
   const breadcrumbs = useMemo(() => {
     const list = [{ label: "Test Catalogue", path: "/test-catalogue" }];
@@ -267,15 +305,14 @@ export default function TestCatalogue() {
           {/* <button type="button" className="secondary" onClick={() => setShowFormulas((current) => !current)}>
             {showFormulas ? 'Close Formula Management' : 'Formula Management'}
           </button> */}
-          {printCatalogue && (
-            <button
-              type="button"
-              className="secondary"
-              onClick={printCatalogue}
-            >
-              Print test availability / Save PDF
-            </button>
-          )}
+          <button
+            type="button"
+            className="secondary"
+            disabled={preparingPrint || Boolean(printSheet)}
+            onClick={handlePrintRates}
+          >
+            {preparingPrint ? "Preparing…" : "Print rate list / Save PDF"}
+          </button>
         </div>
       </header>
       {route.mode === "list" && ["administrator", "pathologist"].includes(currentUser?.role) && (
@@ -399,6 +436,14 @@ export default function TestCatalogue() {
             }}
           />
         </section>
+      )}
+
+      {printSheet && (
+        <CataloguePrintSheet
+          {...printSheet}
+          labProfile={labProfile}
+          onDone={() => setPrintSheet(null)}
+        />
       )}
 
       {/* Category Reorder Modal (Level 1 Reordering) */}

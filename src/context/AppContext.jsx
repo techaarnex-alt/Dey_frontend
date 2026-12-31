@@ -1,6 +1,6 @@
 import { isInterpretation, interpretationFields } from '../utils/interpretations';
 import { normalizeReportItems } from '../utils/reportRows';
-import { createReportPdf, waitForReportPages } from '../utils/reportPdf';
+import { createReportPdf, shareOrDownloadPdf, waitForReportPages } from '../utils/reportPdf';
 import React, {
   createContext,
   useContext,
@@ -1408,27 +1408,11 @@ export function AppProvider({ children }) {
         )
       );
       const pdf = await createReportPdf(document.querySelector('.preview-container .report-stack'));
-      const file = new File([pdf], fileName, { type: 'application/pdf' });
-      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: `Report ${selected.number}`,
-          });
-        } catch (error) {
-          if (error?.name !== 'AbortError') throw error;
-        }
-      } else {
-        const downloadUrl = URL.createObjectURL(pdf);
-        const link = document.createElement('a');
-        link.href = downloadUrl;
-        link.download = fileName;
-        link.click();
-        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-        setNotice('PDF generated and downloaded. It is ready to share.');
-      }
-    } catch {
-      setNotice('Unable to generate the PDF. Please try again.');
+      const outcome = await shareOrDownloadPdf(pdf, fileName, `Report ${selected.number}`);
+      if (outcome === 'downloaded') setNotice('PDF generated and downloaded. It is ready to share.');
+    } catch (error) {
+      console.error('Report PDF error:', error);
+      setNotice(`Unable to generate the PDF. ${error?.message || 'Please try again.'}`);
     } finally {
       setReportPdfMode(null);
       setIsGeneratingReportPdf(false);
